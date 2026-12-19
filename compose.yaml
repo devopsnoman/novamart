@@ -1,0 +1,88 @@
+
+services:
+  novamart-frontend:
+    image: novamart-frontend:1.0
+    container_name: novamart-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      API_URL: http://novamart-backend:4000
+    depends_on:
+      - novamart-backend
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - novamart-network
+
+  novamart-backend:
+    image: novamart-backend:1.0
+    container_name: novamart-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    ports:
+      - "4000:4000"
+    depends_on:
+      - novamart-postgres
+      - novamart-redis
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - novamart-network
+
+  novamart-redis:
+    image: redis:7
+    container_name: novamart-redis
+    restart: unless-stopped
+    user: "999:999"
+    env_file:
+      - ./backend/.env.redis
+    command:
+      - sh
+      - -c
+      - exec redis-server --requirepass "$$REDIS_PASSWORD"
+    volumes:
+      - redis_data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - novamart-network
+
+  novamart-postgres:
+    image: postgres:17
+    container_name: novamart-postgres
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - novamart-network
+
+networks:
+  novamart-network:
+    external: true
+    name: novamart-network
+
+volumes:
+  postgres_data:
+    external: true
+    name: novamart-postgres-data
+  redis_data:
+    external: true
+    name: dc298709d2ebc450cad515949e68e458eb84a7f7ede8ec4076ed790f0228d2be
