@@ -34,5 +34,12 @@ pipeline {
                 }
             }
         }
+
+        stage('Archive Artifacts') {
+            steps {
+                archiveArtifacts artifacts: 'frontend/.next/standalone/**,frontend/.next/static/**',
+                                 fingerprint: true
+            }
+        }
     }
 }
