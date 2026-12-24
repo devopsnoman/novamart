@@ -7,6 +7,14 @@ pipeline {
         skipDefaultCheckout(true)
     }
 
+    parameters {
+        choice(
+            name: 'ENVIRONMENT',
+            choices: ['dev', 'staging', 'production'],
+            description: 'Select the target environment'
+        )
+    }
+
     stages {
         stage('Checkout') {
             steps {
