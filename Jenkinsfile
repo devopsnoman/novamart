@@ -50,4 +50,16 @@ pipeline {
             }
         }
     }
+
+    post {
+        always {
+            echo 'NovaMart pipeline execution completed.'
+        }
+        success {
+            echo 'NovaMart CI pipeline passed successfully.'
+        }
+        failure {
+            echo 'NovaMart CI pipeline failed.'
+        }
+    }
 }
