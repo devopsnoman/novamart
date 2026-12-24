@@ -18,8 +18,10 @@ pipeline {
         stage('Backend CI') {
             steps {
                 dir('backend') {
-                    sh 'npm ci'
-                    sh 'npm test'
+                    catchError(buildResult: 'FAILURE', stageResult: 'FAILURE') {
+                        sh 'npm ci'
+                        sh 'npm test'
+                    }
                 }
             }
         }
