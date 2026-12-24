@@ -24,3 +24,8 @@ test('escapeLike escapes %, _ and backslash', () => {
   assert.equal(escapeLike('50%_off\\'), '50\\%\\_off\\\\');
   assert.equal(escapeLike('plain'), 'plain');
 });
+
+
+test('temporary controlled failure test', () => {
+  assert.equal(1, 2);
+});
