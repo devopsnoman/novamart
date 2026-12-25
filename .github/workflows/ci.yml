@@ -51,3 +51,11 @@ jobs:
       - name: Build Frontend
         working-directory: frontend
         run: npm run build
+
+      - name: Upload Frontend Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: novamart-frontend-build
+          path: |
+            frontend/.next/standalone/**
+            frontend/.next/static/**
