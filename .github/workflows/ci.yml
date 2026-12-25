@@ -1,4 +1,6 @@
 name: NovaMart CI
+permissions:
+  contents: read
 
 on:
   push:
