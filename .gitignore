@@ -10,3 +10,7 @@ coverage/
 
 # Private Docker inspection backups
 docker-backup/
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
